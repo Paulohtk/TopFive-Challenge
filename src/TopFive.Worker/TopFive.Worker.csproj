@@ -10,4 +10,9 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.10" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TopFive.Application\TopFive.Application.csproj" />
+    <ProjectReference Include="..\TopFive.Infrastructure\TopFive.Infrastructure.csproj" />
+  </ItemGroup>
 </Project>

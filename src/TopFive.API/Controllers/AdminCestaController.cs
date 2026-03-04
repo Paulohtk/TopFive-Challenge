@@ -22,7 +22,6 @@ public sealed class AdminCestaController : ControllerBase
 
         var result = await _service.CadastrarOuAlterarAsync(req.nome, itens, ct);
 
-        // mensagem conforme contrato
         if (!result.RebalanceamentoDisparado)
         {
             var resp = new CadastrarCestaResponse(
@@ -38,7 +37,6 @@ public sealed class AdminCestaController : ControllerBase
             return Created(string.Empty, resp);
         }
 
-        // com rebalanceamento (contrato pede: cestaAnteriorDesativada + removidos/adicionados + mensagem)
         var anterior = result.CestaAnterior!;
         var resp2 = new CadastrarCestaResponse(
             cestaId: result.Nova.Id,

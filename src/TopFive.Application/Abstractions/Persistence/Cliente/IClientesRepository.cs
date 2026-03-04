@@ -13,4 +13,6 @@ public interface IClientesRepository : IRepositoryBase
 
     Task<int> CountAtivosAsync(CancellationToken ct);
 
+    Task<IReadOnlyList<(long ClienteId, string Nome, string CPF, decimal ValorMensal, long ContaFilhoteId)>>
+        ListAtivosComContaFilhoteAsync(CancellationToken ct = default);
 }

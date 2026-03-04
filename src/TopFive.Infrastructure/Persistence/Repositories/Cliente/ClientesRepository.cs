@@ -86,4 +86,28 @@ public sealed class ClientesRepository : RepositoryBase, IClientesRepository
 
     public Task<int> CountAtivosAsync(CancellationToken ct)
        => Db.Clientes.CountAsync(c => c.Ativo, ct);
+
+
+
+    public async Task<IReadOnlyList<(long ClienteId, string Nome, string CPF, decimal ValorMensal, long ContaFilhoteId)>>
+        ListAtivosComContaFilhoteAsync(CancellationToken ct = default)
+    {
+        var rows = await Db.Clientes
+            .AsNoTracking()
+            .Where(c => c.Ativo && c.ContaGraficaFilhote != null)
+            .OrderBy(c => c.Id)
+            .Select(c => new
+            {
+                ClienteId = c.Id,
+                c.Nome,
+                c.CPF,
+                c.ValorMensal,
+                ContaFilhoteId = c.ContaGraficaFilhote!.Id
+            })
+            .ToListAsync(ct);
+
+        return rows
+            .Select(x => (x.ClienteId, x.Nome, x.CPF, x.ValorMensal, x.ContaFilhoteId))
+            .ToList();
+    }
 }

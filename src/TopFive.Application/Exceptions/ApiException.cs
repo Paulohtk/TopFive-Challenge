@@ -25,3 +25,8 @@ public sealed class ExternalDependencyException : ApiException
 {
     public ExternalDependencyException(string message, string code) : base(message, code) { }
 }
+
+public sealed class InternalServerException : ApiException
+{
+    public InternalServerException(string message, string code) : base(message, code) { }
+}

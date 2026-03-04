@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using TopFive.API.Contracts.Admin.cotacao;
 using TopFive.Application.Services;
 
 namespace TopFive.API.Controllers;
@@ -35,11 +36,3 @@ public sealed class AdminCotacoesController : ControllerBase
     }
 }
 
-public sealed record ImportarCotacoesResponse(
-    DateOnly? DataReferencia,
-    int ArquivosProcessados,
-    int LinhasDetalheLidas,
-    int CotacoesInseridas,
-    int CotacoesIgnoradasDuplicadas,
-    string Mensagem
-);
